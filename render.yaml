@@ -1,0 +1,26 @@
+# Lab 09: despliegue en Render con un "Blueprint" (New + > Blueprint, apuntando al repositorio de GitHub).
+# Crea la base de datos PostgreSQL y el servicio web, y conecta ambos sin copiar claves a mano.
+databases:
+  - name: guias-bebe-db
+    databaseName: guias_bebe
+    plan: free
+
+services:
+  - type: web
+    name: guias-bebe
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run db:init   # instala y crea tablas + datos de ejemplo (idempotente)
+    startCommand: npm start
+    healthCheckPath: /api/salud
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true          # Render crea un valor aleatorio y lo guarda como secreto
+      - key: DATABASE_URL
+        fromDatabase:
+          name: guias-bebe-db
+          property: connectionString
+      - key: DB_SSL
+        value: "true"
