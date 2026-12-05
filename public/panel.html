@@ -15,6 +15,7 @@
 </head>
 <body data-requiere-sesion="true">
   <div id="cabecera"></div>
+  <script src="js/precarga.js"></script>
   <main id="contenido" tabindex="-1">
 
     <section class="cabecera-pagina"><div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
@@ -39,8 +40,8 @@
                   <div class="col-6"><label class="form-label" for="etapa">Etapa</label><select id="etapa" class="form-select" required><option value="">Elige…</option></select></div>
                   <div class="col-12"><label class="form-label" for="titulo">Título</label><input id="titulo" class="form-control" required minlength="5" maxlength="80"></div>
                   <div class="col-12"><label class="form-label" for="producto">Producto</label><input id="producto" class="form-control" required minlength="3" maxlength="100"></div>
-                  <div class="col-6"><label class="form-label" for="precio">Precio (S/)</label><input id="precio" type="number" class="form-control" required min="1" step="0.01" inputmode="decimal"></div>
-                  <div class="col-6"><label class="form-label" for="edad">Edad recomendada</label><input id="edad" class="form-control" required maxlength="40" placeholder="Ej.: 0 a 4 años"></div>
+                  <div class="col-6"><label class="form-label" for="precio">Precio (S/)</label><input id="precio" type="number" class="form-control" required min="1" max="10000" step="0.01" inputmode="decimal" aria-describedby="precio-ayuda"><div id="precio-ayuda" class="form-text">Entre S/ 1 y S/ 10 000.</div><div class="invalid-feedback">Escribe un precio entre S/ 1 y S/ 10 000.</div></div>
+                  <div class="col-6"><label class="form-label" for="edad">Edad recomendada</label><input id="edad" class="form-control" required maxlength="40" placeholder="Ej.: 0 a 6 meses" pattern=".*[0-9] *(mes|meses|año|años|ano|anos).*" title="Escribe la edad con su unidad, por ejemplo: 0 a 6 meses o 1 a 5 años" aria-describedby="edad-ayuda"><div id="edad-ayuda" class="form-text">Con unidad: 0 a 6 meses, 1 a 5 años (hasta 12 años).</div><div class="invalid-feedback">Escribe la edad con su unidad, por ejemplo 0 a 6 meses.</div></div>
                   <div class="col-12"><label class="form-label" for="imagen">Imagen (opcional)</label><input id="imagen" type="file" accept="image/jpeg,image/png,image/webp" class="form-control" aria-describedby="imagen-ayuda"><div id="imagen-ayuda" class="form-text">JPG, PNG o WebP. Se reduce sola para que cargue rápido. Si no subes una, se usa la ilustración de la categoría.</div>
                     <div id="vista-previa" class="vista-previa mt-2" hidden><img id="previa-img" class="previa" alt="Vista previa de la imagen elegida"><button type="button" id="quitar-imagen" class="btn btn-sm btn-outline-secundario">Quitar imagen</button></div></div>
                   <div class="col-12"><label class="form-label" for="descripcion">Descripción</label><textarea id="descripcion" class="form-control" rows="4" required minlength="10" maxlength="500"></textarea></div>
@@ -68,6 +69,7 @@
     </div></section>
   </main>
   <div id="pie"></div>
+  <script src="js/precarga.js"></script>
   <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
   <script src="js/common.js"></script>
   <script src="js/layout.js"></script>

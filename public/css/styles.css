@@ -160,3 +160,34 @@ main { min-height: 60vh; }
 .mini { width: 72px; height: 54px; object-fit: cover; border-radius: 10px; flex: none; background: var(--menta); }
 .vista-previa { align-items: center; gap: 1rem; }
 .vista-previa:not([hidden]) { display: flex; }
+
+/* ---------- Transiciones suaves entre páginas ---------- */
+/* Cambio de página con fundido (Chrome, Edge y Safari recientes; el resto navega normal). El menú mantiene su
+   nombre para que no parpadee: es el mismo en la página vieja y en la nueva. */
+@view-transition { navigation: auto; }
+.cabecera { view-transition-name: pp-cabecera; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; animation-timing-function: ease; }
+
+/* El menú reserva su altura antes de dibujarse: el contenido no se corre cuando aparece. */
+#cabecera { min-height: 96px; }
+#cabecera.entra { animation: pp-aparece .3s ease both; }
+
+/* Lo que llega del servidor aparece con un fundido corto en vez de "saltar" de golpe */
+@keyframes pp-aparece { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+#lista > :not(.sk), #recientes > :not(.sk), #categorias > *, #etapas > *, #mis-fichas > *, #mensajes > * {
+  animation: pp-aparece .35s ease both;
+}
+
+/* Marcadores de carga: tarjetas grises que brillan mientras llegan las guías */
+@keyframes pp-brillo { 0% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+.esqueleto {
+  height: 330px; border-radius: var(--radio); border: 1px solid var(--borde);
+  background: linear-gradient(90deg, #f6e9ed 25%, #fdf3f6 40%, #f6e9ed 55%); background-size: 300% 100%;
+  animation: pp-brillo 1.4s ease-in-out infinite;
+}
+.carrusel { min-height: 320px; }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  #cabecera.entra, #lista > *, #recientes > *, #categorias > *, #etapas > *, #mis-fichas > *, #mensajes > *, .esqueleto { animation: none; }
+}

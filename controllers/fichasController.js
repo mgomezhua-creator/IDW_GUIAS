@@ -8,7 +8,8 @@ const asincrono = require('../middleware/asincrono');
 const { CATEGORIAS, ETAPAS } = require('../data/categorias');
 const { EQUIPO } = require('../data/seed');
 const { borrarArchivo } = require('./imagenController');
-const { texto, precio: validarPrecio, idValido } = require('../middleware/validar');
+const { texto, precio: validarPrecio, edad: validarEdad, idValido, PRECIO_MIN, PRECIO_MAX } = require('../middleware/validar');
+const soles = (n) => n.toLocaleString('es-PE');
 
 const SLUGS_CATEGORIA = CATEGORIAS.map(c => c.slug);
 const SLUGS_ETAPA = ETAPAS.map(e => e.slug);
@@ -43,7 +44,7 @@ function publica(fila) {
 function validar(body) {
   const titulo = texto(body.titulo, 5, 80);
   const producto = texto(body.producto, 3, 100);
-  const edad = texto(body.edad, 1, 40);
+  const edad = validarEdad(body.edad);
   const descripcion = texto(body.descripcion, 10, 500);
   const precio = validarPrecio(body.precio);
 
@@ -51,8 +52,8 @@ function validar(body) {
   if (!SLUGS_ETAPA.includes(body.etapa)) return { error: 'Elige una etapa válida' };
   if (!titulo) return { error: 'El título debe tener entre 5 y 80 caracteres' };
   if (!producto) return { error: 'El producto debe tener entre 3 y 100 caracteres' };
-  if (!precio) return { error: 'El precio debe ser un número mayor que 0' };
-  if (!edad) return { error: 'Indica la edad recomendada (hasta 40 caracteres)' };
+  if (!precio) return { error: `El precio debe estar entre S/ ${soles(PRECIO_MIN)} y S/ ${soles(PRECIO_MAX)}` };
+  if (!edad) return { error: 'Indica la edad con su unidad, por ejemplo "0 a 6 meses" o "1 a 5 años" (hasta 12 años)' };
   if (!descripcion) return { error: 'La descripción debe tener entre 10 y 500 caracteres' };
 
   return { valores: { categoria: body.categoria, etapa: body.etapa, titulo, producto, precio, edad, descripcion } };

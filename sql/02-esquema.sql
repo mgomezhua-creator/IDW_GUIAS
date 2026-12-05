@@ -46,8 +46,8 @@ CREATE TABLE IF NOT EXISTS fichas (
   etapa           VARCHAR(30)  NOT NULL REFERENCES etapas(slug),
   titulo          VARCHAR(80)  NOT NULL,
   producto        VARCHAR(100) NOT NULL,
-  precio          NUMERIC(10,2) NOT NULL CHECK (precio > 0),
-  edad            VARCHAR(40)  NOT NULL,
+  precio          NUMERIC(10,2) NOT NULL CONSTRAINT fichas_precio_rango CHECK (precio >= 1 AND precio <= 10000),
+  edad            VARCHAR(40)  NOT NULL CONSTRAINT fichas_edad_formato CHECK (edad ~* '[0-9] *(mes|año|ano)'),
   descripcion     VARCHAR(500) NOT NULL,
   imagen          VARCHAR(40),                      -- nombre del archivo en public/uploads (opcional)
   creado_en       TIMESTAMPTZ  NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -55,6 +55,18 @@ CREATE TABLE IF NOT EXISTS fichas (
 );
 CREATE INDEX IF NOT EXISTS idx_fichas_categoria ON fichas (categoria);
 CREATE INDEX IF NOT EXISTS idx_fichas_user ON fichas (user_id);
+
+-- Bases creadas antes de estas reglas (por ejemplo la de Render): se agregan sin tocar las filas que ya existen
+-- (NOT VALID las deja como están, pero toda guía nueva o editada sí debe cumplirlas). Es seguro repetirlo.
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'fichas_precio_rango') THEN
+    ALTER TABLE fichas ADD CONSTRAINT fichas_precio_rango CHECK (precio >= 1 AND precio <= 10000) NOT VALID;
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'fichas_edad_formato') THEN
+    ALTER TABLE fichas ADD CONSTRAINT fichas_edad_formato CHECK (edad ~* '[0-9] *(mes|año|ano)') NOT VALID;
+  END IF;
+END $$;
 
 -- ---------- Mensajes del formulario de contacto ----------
 CREATE TABLE IF NOT EXISTS mensajes (

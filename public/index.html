@@ -15,6 +15,7 @@
 </head>
 <body>
   <div id="cabecera"></div>
+  <script src="js/precarga.js"></script>
   <main id="contenido" tabindex="-1">
 
     <section class="hero">
@@ -63,7 +64,14 @@
           <h2 id="t-rec" class="mb-0">Guías recientes</h2>
           <a href="guias.html">Ver todas</a>
         </div>
-        <div id="recientes" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4" aria-live="polite"></div>
+        <div id="recientes" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4" aria-live="polite">
+          <div class="col sk" aria-hidden="true"><div class="esqueleto"></div></div>
+          <div class="col sk" aria-hidden="true"><div class="esqueleto"></div></div>
+          <div class="col sk" aria-hidden="true"><div class="esqueleto"></div></div>
+          <div class="col sk" aria-hidden="true"><div class="esqueleto"></div></div>
+          <div class="col sk" aria-hidden="true"><div class="esqueleto"></div></div>
+          <div class="col sk" aria-hidden="true"><div class="esqueleto"></div></div>
+        </div>
       </div>
     </section>
 
@@ -102,6 +110,7 @@
     </section>
   </main>
   <div id="pie"></div>
+  <script src="js/precarga.js"></script>
   <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
   <script src="js/common.js"></script>
   <script src="js/layout.js"></script>

@@ -15,6 +15,7 @@
 </head>
 <body>
   <div id="cabecera"></div>
+  <script src="js/precarga.js"></script>
   <main id="contenido" tabindex="-1">
 
     <section class="cabecera-pagina"><div class="container"><div class="row align-items-center g-4">
@@ -29,12 +30,20 @@
           <div class="col-lg-7"><h2 class="h4">Seguridad</h2><div class="accordion" id="cat-seguridad"></div></div>
         </div>
         <h2 class="h4 mb-3">Guías de esta categoría <span id="cat-total" class="badge etiqueta-etapa"></span></h2>
-        <div id="lista" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4" aria-live="polite"></div>
+        <div id="lista" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4" aria-live="polite">
+          <div class="col sk" aria-hidden="true"><div class="esqueleto"></div></div>
+          <div class="col sk" aria-hidden="true"><div class="esqueleto"></div></div>
+          <div class="col sk" aria-hidden="true"><div class="esqueleto"></div></div>
+          <div class="col sk" aria-hidden="true"><div class="esqueleto"></div></div>
+          <div class="col sk" aria-hidden="true"><div class="esqueleto"></div></div>
+          <div class="col sk" aria-hidden="true"><div class="esqueleto"></div></div>
+        </div>
         <div id="vacio" class="vacio" hidden><p class="mb-2">Todavía no hay guías en esta categoría.</p><a href="contacto.html">Sugiere un producto</a></div>
       </div>
     </section>
   </main>
   <div id="pie"></div>
+  <script src="js/precarga.js"></script>
   <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
   <script src="js/common.js"></script>
   <script src="js/layout.js"></script>

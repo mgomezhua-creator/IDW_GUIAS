@@ -84,6 +84,16 @@ const ficha = { categoria: 'camas-cuna', etapa: 'recien-nacido', titulo: 'Guía 
   verificar('Crear con precio negativo -> 400', inval.status === 400);
   const inval2 = await A('POST', '/api/fichas', { ...ficha, categoria: 'no-existe' });
   verificar('Crear con categoría inexistente -> 400', inval2.status === 400);
+  for (const [nombre, cambio] of [
+    ['Precio 9999999998.9 (demasiado alto)', { precio: 9999999998.9 }],
+    ['Precio 0.5 (menor que el mínimo S/ 1)', { precio: 0.5 }],
+    ['Edad "67" sin unidad', { edad: '67' }],
+    ['Edad "67 años" (más de 12 años)', { edad: '67 años' }],
+    ['Edad con rango al revés "5 a 2 años"', { edad: '5 a 2 años' }]
+  ]) {
+    const r = await A('POST', '/api/fichas', { ...ficha, ...cambio });
+    verificar(nombre + ' -> 400', r.status === 400, r.status + ' ' + (r.json?.message || ''));
+  }
   const crea = await A('POST', '/api/fichas', ficha);
   verificar('Crear guía -> 201', crea.status === 201, JSON.stringify(crea.json));
   const id = crea.json?.data?.id;
@@ -102,7 +112,8 @@ const ficha = { categoria: 'camas-cuna', etapa: 'recien-nacido', titulo: 'Guía 
 
   console.log('\n7. Seguridad de entrada');
   const sqli = await anon('GET', '/api/fichas?q=' + encodeURIComponent("'; DROP TABLE fichas;--"));
-  verificar("Intento de inyección SQL en la búsqueda -> 200 sin resultados y sin error", sqli.status === 200 && sqli.json.total === 0);
+  verificar("Intento de inyección SQL en la búsqueda -> 200 sin resultados y sin error", sqli.status === 200 && sqli.json?.total === 0,
+    `status=${sqli.status} total=${sqli.json?.total} mensaje=${sqli.json?.message ?? ''}`);
   verificar('La tabla fichas sigue existiendo después del intento', (await anon('GET', '/api/fichas')).status === 200);
 
   console.log('\n8. Eliminar y cerrar sesión');
@@ -117,6 +128,7 @@ const ficha = { categoria: 'camas-cuna', etapa: 'recien-nacido', titulo: 'Guía 
     verificar('Página ' + p + ' -> 200', r.status === 200, r.status);
   }
   verificar('Página inexistente -> 404', (await fetch(BASE + '/no-existe')).status === 404);
+  verificar('La página Nosotros ya no existe -> 404', (await fetch(BASE + '/nosotros.html')).status === 404);
 
   console.log(`\nResultado: ${ok} correctas, ${fallos} con fallas`);
   process.exit(fallos ? 1 : 0);
