@@ -28,7 +28,7 @@
     <header class="cabecera">
       <nav class="navbar navbar-expand-lg" aria-label="Menú principal">
         <div class="container">
-          <a class="navbar-brand marca" href="index.html"><img src="img/favicon.svg" alt="" width="34" height="34"> Primeros Pasos</a>
+          <a class="navbar-brand marca" href="index.html"><img src="img/logo.png" alt="" width="34" height="34"> Primeros Pasos</a>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú"><span class="navbar-toggler-icon"></span></button>
           <div class="collapse navbar-collapse" id="menu">
             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
@@ -65,7 +65,7 @@
       <div class="container">
         <div class="row g-4">
           <div class="col-lg-4">
-            <p class="marca mb-2"><img src="img/favicon.svg" alt="" width="30" height="30"> Primeros Pasos</p>
+            <p class="marca mb-2"><img src="img/logo.png" alt="" width="30" height="30"> Primeros Pasos</p>
             <p class="small mb-0">Guías claras para elegir con calma lo que tu bebé necesita: seguridad primero, precio después.</p>
           </div>
           <div class="col-6 col-lg-3"><h2 class="h6">Categorías</h2><ul class="list-unstyled small">${cats}</ul></div>
